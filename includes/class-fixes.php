@@ -39,6 +39,10 @@ final class Fixes {
 			'class'   => Sns_Eu_Confirmation::class,
 			'default' => false,
 		),
+		'page_list_depth'   => array(
+			'class'   => Page_List_Depth::class,
+			'default' => false,
+		),
 	);
 
 	/**
@@ -75,6 +79,11 @@ final class Fixes {
 				'id'          => 'fluentcrm_sns_eu',
 				'label'       => __( 'Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM', 'ship-fixes' ),
 				'description' => __( "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM.", 'ship-fixes' ),
+			),
+			array(
+				'id'          => 'page_list_depth',
+				'label'       => __( 'Levels in the Page List block', 'ship-fixes' ),
+				'description' => __( 'A "Levels to display" setting on the Page List block: how many levels of subpages it shows below its parent page. 0 shows them all, as WordPress does.', 'ship-fixes' ),
 			),
 		);
 	}

@@ -1,14 +1,14 @@
 === Ship Fixes ===
 Contributors: patriciabt
-Tags: block, table of contents, youtube, privacy, fluentcrm
+Tags: block, table of contents, youtube, privacy, page list
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Small fixes and stopgaps for my sites, each one switched on or off: Table of Contents block, YouTube privacy-enhanced mode, FluentCRM bounces through SES in the EU Sovereign Cloud.
+Small fixes and stopgaps for my sites, each one switched on or off: Table of Contents block, YouTube privacy-enhanced mode, FluentCRM bounces through SES in the EU Sovereign Cloud, Page List levels.
 
 == Description ==
 
@@ -17,6 +17,7 @@ Ship Fixes holds small fixes and stopgaps, each one switched on or off in its se
 * **Table of Contents block**: the Table of Contents block of the Gutenberg plugin, for sites without that plugin. Posts written with the block keep their table of contents, and the block stays in the editor. It steps aside when the Gutenberg plugin or WordPress itself provides the block.
 * **YouTube privacy-enhanced mode**: YouTube videos in Embed blocks play from youtube-nocookie.com (YouTube's privacy-enhanced mode), whatever the form of the link: youtube.com (watch, embed, Shorts, live, playlists), youtu.be or youtube-nocookie.com. The video's title stays on the player (for screen readers), the link's start time is kept (`t=2117s`, `t=35m17s`...) and YouTube's share-tracking parameters (`si`, `feature`, `pp`) are left out. Players already on your pages change too, nothing to empty. Switched off, the players are shown as WordPress makes them.
 * **Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM** (off by default): FluentCRM does not confirm the Amazon SNS subscription of its SES bounce address when it comes from an amazonaws.eu host, so bounces and complaints never arrive. Switched on, the subscription is confirmed after checking FluentCRM's bounce key, the Amazon host and the message's signature; FluentCRM still answers and handles everything else. Remove it once FluentCRM accepts these hosts.
+* **Levels in the Page List block** (off by default): a "Levels to display" setting on the Page List block, in its sidebar: how many levels of subpages the list shows below its parent page (or from the top). 0, the default, shows them all, as WordPress does. WordPress's own markup stays (submenus, toggles); the limit applies on the site, the editor keeps showing every level.
 * **Settings**: on a single site, or activated on some sites of a network, each site has Settings, Ship Fixes (its administrators): one switch per fix. Activated for the whole network, it also has Network Admin, Settings, Ship Fixes: the fixes for every site, and whether site administrators may decide for their own site.
 
 The Table of Contents block comes from the Gutenberg plugin (version 24.4.1, GPL-2.0-or-later).
@@ -38,6 +39,10 @@ Updates are installed by hand (Plugins, Add Plugin, Upload Plugin).
 Deleting the plugin removes its settings from every site. It keeps nothing else (a signing certificate kept by the Amazon SNS fix expires within a day).
 
 == Changelog ==
+
+= 0.5.0 =
+* New fix, off by default: Levels in the Page List block, a "Levels to display" setting (0 shows every level, as WordPress does). The limit applies to the pages the block lists, not to its HTML.
+* French translation of the new texts.
 
 = 0.4.0 =
 * New fix, off by default: Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM, so SES bounces and complaints reach FluentCRM there (FluentCRM 3.3.5 confirms only amazonaws.com hosts). Checks FluentCRM's bounce key, the host and Amazon's signature before confirming.

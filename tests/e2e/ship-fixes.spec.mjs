@@ -4,7 +4,8 @@
  *
  * Network-wide: the network screen (a switch per fix, site administrators may decide), saved and kept after a reload,
  * accessibility (axe, WCAG 2.2 AA); the network turning site choices off removes the site screen. Both ways: the site
- * screen, saved, kept, axe, the Amazon SNS fix listed and off; the Table of Contents block for a visitor and in the editor (valid, listing the post's
+ * screen, saved, kept, axe, the Amazon SNS and Page List fixes listed and off; Page List levels: the list limited for a
+ * visitor, the editor's control (axe); the Table of Contents block for a visitor and in the editor (valid, listing the post's
  * headings), gone when the fix is off; YouTube links of every form pasted in the editor: YouTube embeds whose
  * players play from youtube-nocookie.com with the video's own title (YouTube's real oEmbed service, asked from the
  * server), for a visitor too, and as WordPress makes them when the fix is off (YouTube blocked in the browsers:
@@ -163,10 +164,126 @@ test( 'site screen: the fixes for this site', async ( { page } ) => {
 		} )
 	).not.toBeChecked();
 	await expect(
+		page.getByRole( 'checkbox', { name: 'Levels in the Page List block' } )
+	).not.toBeChecked();
+	await expect(
 		page.getByRole( 'checkbox', {
 			name: 'Site administrators can decide for their site',
 		} )
 	).toHaveCount( 0 );
+} );
+
+test( 'Page List levels: the control in the editor, and the list limited for a visitor', async ( {
+	page,
+	browser,
+} ) => {
+	const errors = [];
+	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+	const before = readOption( SITE_OPTION );
+	wp(
+		'option',
+		'update',
+		SITE_OPTION,
+		'{"page_list_depth":true}',
+		'--format=json'
+	);
+	if ( networkWide ) {
+		wp(
+			'site',
+			'option',
+			'patch',
+			'update',
+			NETWORK_OPTION,
+			'site_overrides',
+			'true',
+			'--format=json'
+		);
+	}
+	const addPage = ( title, parent = 0 ) => {
+		const id = Number(
+			wp(
+				'post',
+				'create',
+				'--post_type=page',
+				`--post_title=${ title } ${ STAMP }`,
+				`--post_parent=${ parent }`,
+				'--post_status=publish',
+				'--porcelain'
+			)
+		);
+		made.push( id );
+		return id;
+	};
+	const top = addPage( 'E2E levels top' );
+	const child = addPage( 'E2E levels child', top );
+	addPage( 'E2E levels grandchild', child );
+	const id = Number(
+		wp(
+			'post',
+			'create',
+			`--post_title=E2E levels ${ STAMP }`,
+			`--post_content=<!-- wp:page-list {"parentPageID":${ top },"depth":1} /-->`,
+			'--post_status=publish',
+			'--porcelain'
+		)
+	);
+	made.push( id );
+	const link = wp( 'post', 'list', `--post__in=${ id }`, '--field=url' );
+
+	// A visitor: the child, not the grandchild, in WordPress's own list.
+	const visitor = await browser.newContext( {
+		storageState: { cookies: [], origins: [] },
+		ignoreHTTPSErrors: true,
+	} );
+	const front = await visitor.newPage();
+	await front.goto( link );
+	const list = front.locator(
+		'.wp-block-post-content ul.wp-block-page-list'
+	);
+	await expect( list ).toContainText( `E2E levels child ${ STAMP }` );
+	await expect( list ).not.toContainText( 'E2E levels grandchild' );
+	await visitor.close();
+
+	// The editor: the block keeps its setting, and the control shows it.
+	await page.goto( `/wp-admin/post.php?post=${ id }&action=edit` );
+	await page.waitForFunction(
+		() =>
+			window.wp?.data?.select( 'core/block-editor' )?.getBlocks().length >
+			0
+	);
+	const block = await page.evaluate( () => {
+		const first = window.wp.data
+			.select( 'core/block-editor' )
+			.getBlocks()[ 0 ];
+		window.wp.data
+			.dispatch( 'core/block-editor' )
+			.selectBlock( first.clientId );
+		window.wp.data
+			.dispatch( 'core/edit-post' )
+			.openGeneralSidebar( 'edit-post/block' );
+		return {
+			name: first.name,
+			isValid: first.isValid,
+			depth: first.attributes.depth,
+		};
+	} );
+	expect( block ).toEqual( {
+		name: 'core/page-list',
+		isValid: true,
+		depth: 1,
+	} );
+	const control = page.getByRole( 'spinbutton', {
+		name: 'Levels to display',
+	} );
+	await expect( control ).toHaveValue( '1' );
+	const axe = await new AxeBuilder( { page } )
+		.include( '.block-editor-block-inspector' )
+		.withTags( WCAG )
+		.analyze();
+	expect( axe.violations ).toEqual( [] );
+	expect( errors ).toEqual( [] );
+
+	wp( 'option', 'update', SITE_OPTION, before ?? '{}', '--format=json' );
 } );
 
 test( 'Table of Contents block: for a visitor, in the editor, and gone when the fix is off', async ( {

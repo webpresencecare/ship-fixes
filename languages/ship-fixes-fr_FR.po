@@ -1,9 +1,9 @@
-# French translation of Ship Fixes: the strings of the YouTube privacy-enhanced mode fix (0.3.0) and the Amazon SNS fix for FluentCRM (0.4.0).
+# French translation of Ship Fixes: the strings of the YouTube privacy-enhanced mode fix (0.3.0) and the Amazon SNS fix for FluentCRM (0.4.0) and the Page List levels fix (0.5.0).
 # The other strings stay in English until translated.
 # This file is distributed under the same license as the Ship Fixes plugin (GPL-2.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: Ship Fixes 0.4.0\n"
+"Project-Id-Version: Ship Fixes 0.5.0\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,3 +30,23 @@ msgstr "Confirmer les abonnements Amazon SNS de l’AWS European Sovereign Cloud
 #: includes/class-fixes.php
 msgid "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM."
 msgstr "Pour les rebonds FluentCRM via Amazon SES dans l’AWS European Sovereign Cloud : FluentCRM ne confirme pas l’abonnement Amazon SNS de son adresse de rebond lorsqu’il provient d’un hôte amazonaws.eu, si bien qu’aucun rebond ni aucune plainte n’arrive. Ce correctif le confirme, après avoir vérifié la clé de rebond de FluentCRM et la signature d’Amazon. Uniquement avec FluentCRM."
+
+#: includes/class-fixes.php
+msgid "Levels in the Page List block"
+msgstr "Niveaux dans le bloc Liste des pages"
+
+#: includes/class-fixes.php
+msgid "A \"Levels to display\" setting on the Page List block: how many levels of subpages it shows below its parent page. 0 shows them all, as WordPress does."
+msgstr "Un réglage « Niveaux à afficher » pour le bloc Liste des pages : le nombre de niveaux de sous-pages affichés sous sa page parente. 0 les affiche tous, comme le fait WordPress."
+
+#: build/admin/page-list-depth.js
+msgid "Levels"
+msgstr "Niveaux"
+
+#: build/admin/page-list-depth.js
+msgid "Levels to display"
+msgstr "Niveaux à afficher"
+
+#: build/admin/page-list-depth.js
+msgid "How many levels of subpages the list shows below its parent page, on the site. 0 shows them all."
+msgstr "Le nombre de niveaux de sous-pages affichés sous la page parente, sur le site. 0 les affiche tous."
