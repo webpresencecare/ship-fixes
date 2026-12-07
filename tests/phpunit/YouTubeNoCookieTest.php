@@ -189,6 +189,16 @@ class YouTubeNoCookieTest extends Ship_Fixes_TestCase {
 		$this->assertSame( $expected, YouTube_No_Cookie::parse( $url ) );
 	}
 
+	public function test_escaped_links_are_sent_to_youtube_decoded(): void {
+		$provider = 'https://www.youtube.com/oembed?maxwidth=600&format=json';
+		$url      = add_query_arg( 'url', rawurlencode( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&#38;t=2117s' ), $provider );
+		$query    = array();
+		wp_parse_str( (string) wp_parse_url( (string) YouTube_No_Cookie::fetch_url( $url, 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&#38;t=2117s' ), PHP_URL_QUERY ), $query );
+		$this->assertSame( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&t=2117s', $query['url'] );
+		$plain = add_query_arg( 'url', rawurlencode( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&t=2117s' ), $provider );
+		$this->assertSame( $plain, YouTube_No_Cookie::fetch_url( $plain, 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&t=2117s' ), 'A plain link is left as it is.' );
+	}
+
 	public function test_player_address_keeps_start_and_drops_tracking(): void {
 		$video = YouTube_No_Cookie::parse( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&t=2117s&si=abc' );
 		$this->assertSame( 'https://www.youtube-nocookie.com/embed/0zQjLy-f_Dg?start=2117', YouTube_No_Cookie::player_src( $video, 'https://www.youtube.com/embed/0zQjLy-f_Dg?feature=oembed&pp=x' ) );

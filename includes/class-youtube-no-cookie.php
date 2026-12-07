@@ -264,19 +264,24 @@ final class YouTube_No_Cookie {
 	}
 
 	/**
-	 * For /embed/ links, asks YouTube's oEmbed service about the video's watch link, which it knows
-	 * (oembed_fetch_url filter).
+	 * For /embed/ links, asks YouTube's oEmbed service about the video's watch link, which it knows; other YouTube
+	 * links still escaped for HTML are sent decoded (oembed_fetch_url filter).
 	 *
 	 * @param mixed  $provider The oEmbed request's address, with the link.
 	 * @param string $url      The link.
 	 * @return mixed
 	 */
 	public static function fetch_url( mixed $provider, string $url ): mixed {
-		$video = 1 === preg_match( self::EMBED_LINKS, $url ) ? self::parse( $url ) : null;
+		$video = self::parse( $url );
 		if ( ! is_string( $provider ) || null === $video ) {
 			return $provider;
 		}
-		return add_query_arg( 'url', rawurlencode( self::watch( $video ) ), $provider );
+		if ( 1 === preg_match( self::EMBED_LINKS, $url ) ) {
+			return add_query_arg( 'url', rawurlencode( self::watch( $video ) ), $provider );
+		}
+		// A link still escaped for HTML (`&#38;t=`, as WordPress 7.3 in development passes some): YouTube gets it decoded.
+		$decoded = WP_HTML_Decoder::decode_attribute( $url );
+		return $decoded === $url ? $provider : add_query_arg( 'url', rawurlencode( $decoded ), $provider );
 	}
 
 	/**
