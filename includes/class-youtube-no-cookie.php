@@ -31,6 +31,7 @@ namespace Ship\Fixes;
 
 use WP_Embed;
 use WP_Error;
+use WP_HTML_Decoder;
 use WP_HTML_Tag_Processor;
 use WP_REST_Request;
 
@@ -89,7 +90,8 @@ final class YouTube_No_Cookie {
 	 * @return array<string, int|string>|null
 	 */
 	public static function parse( string $url ): ?array {
-		$parts = wp_parse_url( trim( str_replace( '&amp;', '&', $url ) ) );
+		// Links can arrive escaped for HTML (`&amp;`, `&#038;`, as esc_url() writes them): decoded as an attribute value.
+		$parts = wp_parse_url( trim( WP_HTML_Decoder::decode_attribute( $url ) ) );
 		if ( ! is_array( $parts ) || ! isset( $parts['host'], $parts['scheme'] ) || ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
 			return null;
 		}

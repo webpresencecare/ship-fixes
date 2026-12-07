@@ -42,6 +42,7 @@ Deleting the plugin removes its settings from every site. It keeps nothing else 
 = 0.4.0 =
 * New fix, off by default: Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM, so SES bounces and complaints reach FluentCRM there (FluentCRM 3.3.5 confirms only amazonaws.com hosts). Checks FluentCRM's bounce key, the host and Amazon's signature before confirming.
 * French translation of the new texts.
+* YouTube privacy-enhanced mode keeps the start time of links that arrive escaped for HTML (`&#038;t=`), as they do with WordPress 7.3 in development.
 
 = 0.3.0 =
 * YouTube privacy-enhanced mode (was: privacy-enhanced links): every YouTube link in an Embed block plays from youtube-nocookie.com (youtube.com, youtu.be, Shorts, live, embed and playlist links), with the video's own title, the link's start time and without share-tracking parameters. WordPress's oEmbed makes the players again; players cached before are changed too.

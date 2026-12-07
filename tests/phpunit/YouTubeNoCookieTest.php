@@ -154,6 +154,8 @@ class YouTubeNoCookieTest extends Ship_Fixes_TestCase {
 			'youtu.be'                     => array( 'https://youtu.be/eMTEmPNwkGQ', $video( 'eMTEmPNwkGQ' ) ),
 			'youtu.be with si'             => array( 'https://youtu.be/jzuTOdM4kRI?si=SKFPywCGF82_VjsQ', $video( 'jzuTOdM4kRI' ) ),
 			'watch with t in seconds'      => array( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&t=2117s', $video( '0zQjLy-f_Dg', 2117 ) ),
+			'escaped &amp;'                => array( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&amp;t=2117s', $video( '0zQjLy-f_Dg', 2117 ) ),
+			'escaped &#038; (esc_url)'     => array( 'https://www.youtube.com/watch?v=0zQjLy-f_Dg&#038;t=2117s', $video( '0zQjLy-f_Dg', 2117 ) ),
 			'youtu.be shared'              => array( 'https://youtu.be/HVVpa_-pLkE?feature=shared', $video( 'HVVpa_-pLkE' ) ),
 			'nocookie embed'               => array( 'https://www.youtube-nocookie.com/embed/eMTEmPNwkGQ', $video( 'eMTEmPNwkGQ' ) ),
 			'watch, v not first, http, m.' => array( 'http://m.youtube.com/watch?feature=shared&v=0zQjLy-f_Dg&t=2117', $video( '0zQjLy-f_Dg', 2117 ) ),
