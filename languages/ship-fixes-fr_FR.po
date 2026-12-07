@@ -1,9 +1,9 @@
-# French translation of Ship Fixes: the strings of the YouTube privacy-enhanced mode fix (0.3.0).
+# French translation of Ship Fixes: the strings of the YouTube privacy-enhanced mode fix (0.3.0) and the Amazon SNS fix for FluentCRM (0.4.0).
 # The other strings stay in English until translated.
 # This file is distributed under the same license as the Ship Fixes plugin (GPL-2.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: Ship Fixes 0.3.0\n"
+"Project-Id-Version: Ship Fixes 0.4.0\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,3 +22,11 @@ msgstr "Les vidéos YouTube des blocs Contenu embarqué sont lues depuis youtube
 #: includes/class-youtube-no-cookie.php
 msgid "YouTube video player"
 msgstr "Lecteur vidéo YouTube"
+
+#: includes/class-fixes.php
+msgid "Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM"
+msgstr "Confirmer les abonnements Amazon SNS de l’AWS European Sovereign Cloud pour FluentCRM"
+
+#: includes/class-fixes.php
+msgid "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM."
+msgstr "Pour les rebonds FluentCRM via Amazon SES dans l’AWS European Sovereign Cloud : FluentCRM ne confirme pas l’abonnement Amazon SNS de son adresse de rebond lorsqu’il provient d’un hôte amazonaws.eu, si bien qu’aucun rebond ni aucune plainte n’arrive. Ce correctif le confirme, après avoir vérifié la clé de rebond de FluentCRM et la signature d’Amazon. Uniquement avec FluentCRM."

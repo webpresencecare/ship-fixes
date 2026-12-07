@@ -4,7 +4,7 @@
  *
  * Network-wide: the network screen (a switch per fix, site administrators may decide), saved and kept after a reload,
  * accessibility (axe, WCAG 2.2 AA); the network turning site choices off removes the site screen. Both ways: the site
- * screen, saved, kept, axe; the Table of Contents block for a visitor and in the editor (valid, listing the post's
+ * screen, saved, kept, axe, the Amazon SNS fix listed and off; the Table of Contents block for a visitor and in the editor (valid, listing the post's
  * headings), gone when the fix is off; YouTube links of every form pasted in the editor: YouTube embeds whose
  * players play from youtube-nocookie.com with the video's own title (YouTube's real oEmbed service, asked from the
  * server), for a visitor too, and as WordPress makes them when the fix is off (YouTube blocked in the browsers:
@@ -156,6 +156,12 @@ test( 'network screen: the fixes for every site', async ( { page } ) => {
 
 test( 'site screen: the fixes for this site', async ( { page } ) => {
 	await offAndOnAgain( page, SITE_SCREEN, SITE_OPTION );
+	// The Amazon SNS fix for FluentCRM is listed and off until someone turns it on.
+	await expect(
+		page.getByRole( 'checkbox', {
+			name: 'Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM',
+		} )
+	).not.toBeChecked();
 	await expect(
 		page.getByRole( 'checkbox', {
 			name: 'Site administrators can decide for their site',

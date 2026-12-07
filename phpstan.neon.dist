@@ -13,3 +13,5 @@ parameters:
         - includes
     bootstrapFiles:
         - stubs/constants.php
+    scanFiles:
+        - tests/phpunit/fixtures/fluentcrm.php

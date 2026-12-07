@@ -35,6 +35,10 @@ final class Fixes {
 			'class'   => YouTube_No_Cookie::class,
 			'default' => true,
 		),
+		'fluentcrm_sns_eu'  => array(
+			'class'   => Sns_Eu_Confirmation::class,
+			'default' => false,
+		),
 	);
 
 	/**
@@ -66,6 +70,11 @@ final class Fixes {
 				'id'          => 'youtube_no_cookie',
 				'label'       => __( 'YouTube privacy-enhanced mode', 'ship-fixes' ),
 				'description' => __( "YouTube videos in Embed blocks play from youtube-nocookie.com (YouTube's privacy-enhanced mode), whatever the link: youtube.com, youtu.be, Shorts, live or youtube-nocookie.com. The video's title and start time are kept.", 'ship-fixes' ),
+			),
+			array(
+				'id'          => 'fluentcrm_sns_eu',
+				'label'       => __( 'Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM', 'ship-fixes' ),
+				'description' => __( "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM.", 'ship-fixes' ),
 			),
 		);
 	}
