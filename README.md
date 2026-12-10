@@ -32,7 +32,7 @@ The Amazon SNS fix is a stopgap for FluentCRM. Report to WPManageNinja (FluentCR
 
 ## Translations
 
-`languages/` holds the plugin's own translations, loaded on `init` (`load_plugin_textdomain()`; translations from translate.wordpress.org win). After changing a `.po` file, in the DDEV project: `wp i18n make-mo languages`, `wp i18n make-php languages`, for the strings of the block editor scripts (`#: build/admin/<script>.js` in the `.po`) `wp i18n make-json` from a copy of the `.po` in another folder with `languages` as destination (it removes those strings from the file it reads), then `node bin/guard-build.mjs languages` (the direct access guard on the `.l10n.php` file).
+`languages/` holds the plugin's own translations, which WordPress loads from the `Domain Path` header (translations from translate.wordpress.org win). After changing a `.po` file, in the DDEV project: `wp i18n make-mo languages`, `wp i18n make-php languages`, for the strings of the block editor scripts (`#: build/admin/<script>.js` in the `.po`) `wp i18n make-json` from a copy of the `.po` in another folder with `languages` as destination (it removes those strings from the file it reads), then `node bin/guard-build.mjs languages` (the direct access guard on the `.l10n.php` file).
 
 ## Data model
 

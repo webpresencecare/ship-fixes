@@ -4,11 +4,11 @@ Tags: block, table of contents, youtube, privacy, page list
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Small fixes and stopgaps for my sites, each one switched on or off: Table of Contents block, YouTube privacy-enhanced mode, FluentCRM bounces through SES in the EU Sovereign Cloud, Page List levels.
+Small fixes, each switched on or off: Table of Contents block, YouTube privacy-enhanced mode, SES bounces in the EU Sovereign Cloud, Page List levels.
 
 == Description ==
 
@@ -39,6 +39,10 @@ Updates are installed by hand (Plugins, Add Plugin, Upload Plugin).
 Deleting the plugin removes its settings from every site. It keeps nothing else (a signing certificate kept by the Amazon SNS fix expires within a day).
 
 == Changelog ==
+
+= 0.5.1 =
+* Shorter summary in readme.txt (150 characters, wordpress.org's limit).
+* Code: translations load through WordPress's own loading (the plugin's Domain Path, WordPress 6.8 and later); the plugin no longer calls load_plugin_textdomain(). Nothing changes on sites.
 
 = 0.5.0 =
 * New fix, off by default: Levels in the Page List block, a "Levels to display" setting (0 shows every level, as WordPress does). The limit applies to the pages the block lists, not to its HTML.

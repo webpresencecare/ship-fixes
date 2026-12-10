@@ -8,7 +8,6 @@
  */
 
 use Ship\Fixes\Fixes;
-use Ship\Fixes\Plugin;
 use Ship\Fixes\Settings;
 use Ship\Fixes\YouTube_No_Cookie;
 
@@ -347,9 +346,8 @@ class YouTubeNoCookieTest extends Ship_Fixes_TestCase {
 	}
 
 	public function test_new_texts_in_french(): void {
-		// The tests load the plugin from outside the plugins folder, where load_plugin_textdomain() cannot find it:
-		// the French file itself, and the loader on init (checked on the dev network).
-		$this->assertSame( 10, has_action( 'init', array( Plugin::class, 'load_textdomain' ) ) );
+		// WordPress loads an active plugin's translations from its Domain Path header (checked in PluginTest); the tests
+		// load the plugin from outside the plugins folder, so the French file itself.
 		unload_textdomain( 'ship-fixes', true );
 		load_textdomain( 'ship-fixes', SHIP_FIXES_DIR . '/languages/ship-fixes-fr_FR.mo' );
 		$texts = array( __( 'YouTube video player', 'ship-fixes' ), __( 'YouTube privacy-enhanced mode', 'ship-fixes' ) );

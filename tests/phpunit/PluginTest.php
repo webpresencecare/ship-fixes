@@ -26,6 +26,7 @@ class PluginTest extends Ship_Fixes_TestCase {
 				'WP'         => 'Requires at least',
 				'PHP'        => 'Requires PHP',
 				'TextDomain' => 'Text Domain',
+				'DomainPath' => 'Domain Path',
 				'Network'    => 'Network',
 				'UpdateURI'  => 'Update URI',
 			)
@@ -39,6 +40,7 @@ class PluginTest extends Ship_Fixes_TestCase {
 		$this->assertSame( '7.1', $headers['WP'] );
 		$this->assertSame( '8.4', $headers['PHP'] );
 		$this->assertSame( $slug, $headers['TextDomain'] );
+		$this->assertSame( '/languages', $headers['DomainPath'], 'WordPress loads the translations from there (6.8 and later).' );
 		$this->assertSame( 'https://github.com/webpresencecare/' . $slug, $headers['UpdateURI'], 'Always set, so wordpress.org never offers another plugin of the same name as an update.' );
 	}
 
