@@ -1,0 +1,24 @@
+/**
+ * Settings screen layout; the controls keep WordPress's own look.
+ */
+.ship-fixes-settings {
+	max-width: 40rem;
+	margin-block-start: 1rem;
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.ship-fixes-settings-actions {
+	margin-block-start: 1.5rem;
+}
+
+/*
+ * DataForm's bundled switch draws on and off marks that WordPress's own
+ * components stylesheet does not style yet: hidden, so the switches look like
+ * WordPress's. Remove this rule once that stylesheet styles the marks.
+ */
+.ship-fixes-settings svg.components-form-toggle__label {
+	display: none;
+}
