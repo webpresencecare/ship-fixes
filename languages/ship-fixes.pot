@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:54:37+01:00\n"
-"Project-Id-Version: Ship Fixes 0.5.6\n"
+"POT-Creation-Date: 2026-12-26T13:31:34+01:00\n"
+"Project-Id-Version: Ship Fixes 0.5.7\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/ship-fixes/issues\n"
 "X-Domain: ship-fixes\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -110,32 +110,32 @@ msgstr ""
 msgid "How many levels of subpages the list shows below its parent page, on the site. 0 shows them all."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#: build/admin/settings.js:235
+#. translators: Label of the network setting that lets each site choose its fixes.
+#: build/admin/settings.js:236
 msgid "Site administrators can decide for their site"
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:236
 msgid "On: each site’s Settings has this plugin’s screen, and what a site chooses there wins. Off: the network’s settings apply to every site."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:236
 msgid "Each fix is on or off for every site of the network."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:236
 msgid "Each fix is on or off for this site. Until this site saves its own choice, the network’s applies."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:236
 msgid "Each fix is on or off for this site."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:236
 msgid "Settings saved."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:236
 msgid "Save changes"
 msgstr ""
 

@@ -43,7 +43,7 @@ The Amazon SNS fix is a stopgap for FluentCRM, to be removed once a FluentCRM re
 | Fix IDs | `table_of_contents`, `youtube_no_cookie`, `fluentcrm_sns_eu`, `page_list_depth` | The first two default on, the others off. |
 | Transient (each site) | `ship_fixes_sns_cert_<md5>` | Amazon SNS signing certificate (PEM), one day. |
 | oEmbed provider | `#^https?://((m\|www)\.)?youtube(-nocookie)?\.com/embed/#i` | YouTube's oEmbed service, for `/embed/` links. |
-| Translations | `languages/ship-fixes-fr_FR*` | French (the texts of the fixes since 0.3.0); `.po` source, `.mo` and `.l10n.php` compiled, one `.json` for the Page List control (`ship-fixes-fr_FR-<md5 of build/admin/page-list-depth.js>.json`). |
+| Translations | `languages/ship-fixes-fr_FR*` | French; `.po` source, `.mo` and `.l10n.php` compiled, one `.json` per built script (`ship-fixes-fr_FR-<md5 of the script's path>.json`). |
 | Block | `core/table-of-contents` | WordPress's own name, registered only when missing. Attributes `onlyIncludeCurrentPage` (bool), `maxLevel` (number), `ordered` (bool); context `postId`, `postType`; rendered on the server. |
 | REST | `ship-fixes/v1/settings`, `ship-fixes/v1/network-settings` | GET and POST; the site's for its administrators where sites may decide, the network's for network administrators when network-wide. |
 | Block attribute | `core/page-list` `depth` | Number, default 0 (every level); declared in the editor where the Page List fix is on (WordPress passes it to the render callback on the site). |

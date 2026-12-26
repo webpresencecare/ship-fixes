@@ -36,10 +36,9 @@ const FIELDS = [
 		id: 'site_overrides',
 		type: 'boolean',
 		Edit: 'toggle',
-		label: __(
-			'Site administrators can decide for their site',
-			'ship-fixes'
-		),
+		label:
+			/* translators: Label of the network setting that lets each site choose its fixes. */
+			__( 'Site administrators can decide for their site', 'ship-fixes' ),
 		description: __(
 			'On: each site’s Settings has this plugin’s screen, and what a site chooses there wins. Off: the network’s settings apply to every site.',
 			'ship-fixes'

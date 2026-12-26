@@ -1,26 +1,247 @@
-# French translation of Ship Fixes 0.5.5.
+# French translation of Ship Fixes 0.5.7.
 # This file is distributed under the same license as the plugin (GPL-2.0-or-later).
 msgid ""
 msgstr ""
+"Project-Id-Version: Ship Fixes 0.5.7\n"
+"Report-Msgid-Bugs-To: https://github.com/webpresencecare/ship-fixes/issues\n"
+"POT-Creation-Date: 2026-12-26T13:31:34+01:00\n"
 "PO-Revision-Date: 2026-12-26 08:21:18+0000\n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
-"Language: fr_FR\n"
-"Project-Id-Version: Ship Fixes 0.5.5\n"
 "X-Domain: ship-fixes\n"
 
-#: build/blocks/table-of-contents/block.json
-msgctxt "block keyword"
-msgid "summary"
-msgstr "résumé"
+#. Plugin Name of the plugin
+#: ship-fixes.php:3
+msgid "Ship Fixes"
+msgstr "Ship Fixes"
+
+#. Plugin URI of the plugin
+#: ship-fixes.php:4
+msgid "https://www.webpresencecare.com/plugins"
+msgstr "https://www.webpresencecare.com/plugins"
+
+#. Description of the plugin
+#: ship-fixes.php:5
+msgid "Small fixes and stopgaps for my sites, each one switched on or off: the Table of Contents block without the Gutenberg plugin, YouTube videos in privacy-enhanced mode, FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud, and a levels setting on the Page List block."
+msgstr "Petits correctifs et solutions provisoires pour mes sites, chacun activé ou désactivé : le bloc Table des matières sans l’extension Gutenberg, les vidéos YouTube en mode Confidentialité avancée, les rebonds FluentCRM via Amazon SES dans l’AWS European Sovereign Cloud et un réglage de niveaux pour le bloc Liste des pages."
+
+#. Author of the plugin
+#: ship-fixes.php:9
+msgid "Patricia BT"
+msgstr "Patricia BT"
+
+#. Author URI of the plugin
+#: ship-fixes.php:10
+msgid "https://patriciabt.com"
+msgstr "https://patriciabt.com"
+
+#: includes/class-admin.php:132 build/blocks/table-of-contents/index.js:1
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-admin.php:142
+msgid "This screen needs JavaScript."
+msgstr "Cet écran nécessite JavaScript."
+
+#: includes/class-fixes.php:70
+msgid "Table of Contents block"
+msgstr "Bloc Table des matières"
+
+#: includes/class-fixes.php:71
+msgid "The Table of Contents block of the Gutenberg plugin, for sites without that plugin. It steps aside when the Gutenberg plugin or WordPress itself provides the block."
+msgstr "Le bloc Table des matières de l’extension Gutenberg, pour les sites qui n’ont pas cette extension. Il s’efface lorsque l’extension Gutenberg ou WordPress lui-même fournit le bloc."
+
+#: includes/class-fixes.php:75
+msgid "YouTube privacy-enhanced mode"
+msgstr "YouTube en mode Confidentialité avancée"
+
+#: includes/class-fixes.php:76
+msgid "YouTube videos in Embed blocks play from youtube-nocookie.com (YouTube's privacy-enhanced mode), whatever the link: youtube.com, youtu.be, Shorts, live or youtube-nocookie.com. The video's title and start time are kept."
+msgstr "Les vidéos YouTube des blocs Contenu embarqué sont lues depuis youtube-nocookie.com (mode Confidentialité avancée de YouTube), quel que soit le lien : youtube.com, youtu.be, Shorts, direct ou youtube-nocookie.com. Le titre de la vidéo et son point de départ sont conservés."
+
+#: includes/class-fixes.php:80
+msgid "Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM"
+msgstr "Confirmer les abonnements Amazon SNS de l’AWS European Sovereign Cloud pour FluentCRM"
+
+#: includes/class-fixes.php:81
+msgid "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM."
+msgstr "Pour les rebonds FluentCRM via Amazon SES dans l’AWS European Sovereign Cloud : FluentCRM ne confirme pas l’abonnement Amazon SNS de son adresse de rebond lorsqu’il provient d’un hôte amazonaws.eu, si bien qu’aucun rebond ni aucune plainte n’arrive. Ce correctif le confirme, après avoir vérifié la clé de rebond de FluentCRM et la signature d’Amazon. Uniquement avec FluentCRM."
+
+#: includes/class-fixes.php:85
+msgid "Levels in the Page List block"
+msgstr "Niveaux dans le bloc Liste des pages"
+
+#: includes/class-fixes.php:86
+msgid "A \"Levels to display\" setting on the Page List block: how many levels of subpages it shows below its parent page. 0 shows them all, as WordPress does."
+msgstr "Un réglage « Niveaux à afficher » pour le bloc Liste des pages : le nombre de niveaux de sous-pages affichés sous sa page parente. 0 les affiche tous, comme le fait WordPress."
+
+#: includes/class-rest.php:99
+msgid "The network’s settings apply to this site."
+msgstr "Les réglages du réseau s’appliquent à ce site."
+
+#: includes/class-rest.php:114
+msgid "The plugin is not active for the whole network."
+msgstr "L’extension n’est pas activée sur tout le réseau."
+
+#: includes/class-table-of-contents.php:152
+#: build/blocks/table-of-contents/index.js:1
+msgid "Table of Contents"
+msgstr "Table des matières"
+
+#: includes/class-youtube-no-cookie.php:215
+#: includes/class-youtube-no-cookie.php:245
+msgid "YouTube video player"
+msgstr "Lecteur vidéo YouTube"
+
+#: build/admin/page-list-depth.js:1
+msgid "Levels"
+msgstr "Niveaux"
+
+#: build/admin/page-list-depth.js:1
+msgid "Levels to display"
+msgstr "Niveaux à afficher"
+
+#: build/admin/page-list-depth.js:1
+msgid "How many levels of subpages the list shows below its parent page, on the site. 0 shows them all."
+msgstr "Le nombre de niveaux de sous-pages affichés sous la page parente, sur le site. 0 les affiche tous."
+
+#. translators: Label of the network setting that lets each site choose its fixes.
+#: build/admin/settings.js:236
+msgid "Site administrators can decide for their site"
+msgstr "Les personnes qui administrent un site peuvent décider pour leur site"
+
+#: build/admin/settings.js:236
+msgid "On: each site’s Settings has this plugin’s screen, and what a site chooses there wins. Off: the network’s settings apply to every site."
+msgstr "Activé : le menu Réglages de chaque site contient l’écran de cette extension, et le choix qu’un site y fait l’emporte. Désactivé : les réglages du réseau s’appliquent à tous les sites."
+
+#: build/admin/settings.js:236
+msgid "Each fix is on or off for every site of the network."
+msgstr "Chaque correctif est activé ou désactivé pour tous les sites du réseau."
+
+#: build/admin/settings.js:236
+msgid "Each fix is on or off for this site. Until this site saves its own choice, the network’s applies."
+msgstr "Chaque correctif est activé ou désactivé pour ce site. Tant que ce site n’a pas enregistré son propre choix, celui du réseau s’applique."
+
+#: build/admin/settings.js:236
+msgid "Each fix is on or off for this site."
+msgstr "Chaque correctif est activé ou désactivé pour ce site."
+
+#: build/admin/settings.js:236
+msgid "Settings saved."
+msgstr "Réglages enregistrés."
+
+#: build/admin/settings.js:236
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "All levels"
+msgstr "Tous les niveaux"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 1"
+msgstr "Titre 1"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 2"
+msgstr "Titre 2"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 3"
+msgstr "Titre 3"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 4"
+msgstr "Titre 4"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 5"
+msgstr "Titre 5"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 6"
+msgstr "Titre 6"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Unordered"
+msgstr "Non ordonnée"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Convert to unordered list"
+msgstr "Convertir en liste non ordonnée"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Ordered"
+msgstr "Ordonnée"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Convert to ordered list"
+msgstr "Convertir en liste ordonnée"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Detach"
+msgstr "Détacher"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Detach Table of Contents"
+msgstr "Détacher la table des matières"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "The Table of Contents block lists the headings in the post. Detaching will enable you to edit, reorder, or remove entries. However, new headings will no longer be added automatically."
+msgstr "Le bloc Table des matières répertorie les titres de la publication. Le détacher vous permettra de modifier, réorganiser ou retirer des entrées. Toutefois, les nouveaux titres ne seront plus ajoutés automatiquement."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Headings from the post being viewed appear here"
+msgstr "Les titres de la publication consultée apparaissent ici"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Subheading"
+msgstr "Sous-titre"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Only include current page"
+msgstr "Uniquement inclure la page courante"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Only including headings from the current page (if the post is paginated)."
+msgstr "Uniquement inclure les titres de la page courante (si la publication est paginée)."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Include headings from all pages (if the post is paginated)."
+msgstr "Inclure les titres de toutes les pages (si la publication est paginée)."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Limit heading levels"
+msgstr "Limiter les niveaux de titre"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Include headings down to level"
+msgstr "Inclure les titres jusqu’au niveau"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Only include headings up to and including this level."
+msgstr "N’inclure que les titres jusqu’à ce niveau (compris)."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Including all heading levels in the table of contents."
+msgstr "Inclure tous les niveaux de titres dans la table des matières."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Start adding Heading blocks to create a table of contents automatically."
+msgstr "Commencez à ajouter des blocs Titre pour créer automatiquement une table des matières."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Links are disabled in the editor."
+msgstr "Les liens sont désactivés dans l’éditeur."
 
 #: build/blocks/table-of-contents/block.json
-msgctxt "block keyword"
-msgid "document outline"
-msgstr "structure du document"
+msgctxt "block title"
+msgid "Table of Contents"
+msgstr "Table des matières"
 
 #: build/blocks/table-of-contents/block.json
 msgctxt "block description"
@@ -28,230 +249,11 @@ msgid "Summarize your post with a list of headings. Add HTML anchors to Heading 
 msgstr "Résumez votre publication avec une liste de titres. Ajoutez des ancres HTML aux blocs Titre pour les lier ici."
 
 #: build/blocks/table-of-contents/block.json
-msgctxt "block title"
-msgid "Table of Contents"
-msgstr "Table des matières"
+msgctxt "block keyword"
+msgid "document outline"
+msgstr "structure du document"
 
-#: build/blocks/table-of-contents/index.js:1
-msgid "Links are disabled in the editor."
-msgstr "Les liens sont désactivés dans l’éditeur."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Start adding Heading blocks to create a table of contents automatically."
-msgstr "Commencez à ajouter des blocs Titre pour créer automatiquement une table des matières."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Including all heading levels in the table of contents."
-msgstr "Inclure tous les niveaux de titres dans la table des matières."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Only include headings up to and including this level."
-msgstr "N’inclure que les titres jusqu’à ce niveau (compris)."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Include headings down to level"
-msgstr "Inclure les titres jusqu’au niveau"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Limit heading levels"
-msgstr "Limiter les niveaux de titre"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Include headings from all pages (if the post is paginated)."
-msgstr "Inclure les titres de toutes les pages (si la publication est paginée)."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Only including headings from the current page (if the post is paginated)."
-msgstr "Uniquement inclure les titres de la page courante (si la publication est paginée)."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Only include current page"
-msgstr "Uniquement inclure la page courante"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Subheading"
-msgstr "Sous-titre"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Headings from the post being viewed appear here"
-msgstr "Les titres de la publication consultée apparaissent ici"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "The Table of Contents block lists the headings in the post. Detaching will enable you to edit, reorder, or remove entries. However, new headings will no longer be added automatically."
-msgstr "Le bloc Table des matières répertorie les titres de la publication. Le détacher vous permettra de modifier, réorganiser ou retirer des entrées. Toutefois, les nouveaux titres ne seront plus ajoutés automatiquement."
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Detach Table of Contents"
-msgstr "Détacher la table des matières"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Detach"
-msgstr "Détacher"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Convert to ordered list"
-msgstr "Convertir en liste ordonnée"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Ordered"
-msgstr "Ordonnée"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Convert to unordered list"
-msgstr "Convertir en liste non ordonnée"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Unordered"
-msgstr "Non ordonnée"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Heading 6"
-msgstr "Titre 6"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Heading 5"
-msgstr "Titre 5"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Heading 4"
-msgstr "Titre 4"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Heading 3"
-msgstr "Titre 3"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Heading 2"
-msgstr "Titre 2"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "Heading 1"
-msgstr "Titre 1"
-
-#: build/blocks/table-of-contents/index.js:1
-msgid "All levels"
-msgstr "Tous les niveaux"
-
-#: build/admin/settings.js:235
-msgid "Save changes"
-msgstr "Enregistrer les modifications"
-
-#: build/admin/settings.js:235
-msgid "Settings saved."
-msgstr "Réglages enregistrés."
-
-#: build/admin/settings.js:235
-msgid "Each fix is on or off for this site."
-msgstr "Chaque correctif est activé ou désactivé pour ce site."
-
-#: build/admin/settings.js:235
-msgid "Each fix is on or off for this site. Until this site saves its own choice, the network’s applies."
-msgstr "Chaque correctif est activé ou désactivé pour ce site. Tant que ce site n’a pas enregistré son propre choix, celui du réseau s’applique."
-
-#: build/admin/settings.js:235
-msgid "Each fix is on or off for every site of the network."
-msgstr "Chaque correctif est activé ou désactivé pour tous les sites du réseau."
-
-#: build/admin/settings.js:235
-msgid "On: each site’s Settings has this plugin’s screen, and what a site chooses there wins. Off: the network’s settings apply to every site."
-msgstr "Activé : le menu Réglages de chaque site contient l’écran de cette extension, et le choix qu’un site y fait l’emporte. Désactivé : les réglages du réseau s’appliquent à tous les sites."
-
-#. translators: %d: Number of fields that need attention
-#: build/admin/settings.js:235
-msgid "Site administrators can decide for their site"
-msgstr "Les personnes qui administrent un site peuvent décider pour leur site"
-
-#: build/admin/page-list-depth.js:1
-msgid "How many levels of subpages the list shows below its parent page, on the site. 0 shows them all."
-msgstr "Le nombre de niveaux de sous-pages affichés sous la page parente, sur le site. 0 les affiche tous."
-
-#: build/admin/page-list-depth.js:1
-msgid "Levels to display"
-msgstr "Niveaux à afficher"
-
-#: build/admin/page-list-depth.js:1
-msgid "Levels"
-msgstr "Niveaux"
-
-#: includes/class-youtube-no-cookie.php:215
-#: includes/class-youtube-no-cookie.php:245
-msgid "YouTube video player"
-msgstr "Lecteur vidéo YouTube"
-
-#: includes/class-table-of-contents.php:152
-#: build/blocks/table-of-contents/index.js:1
-msgid "Table of Contents"
-msgstr "Table des matières"
-
-#: includes/class-rest.php:114
-msgid "The plugin is not active for the whole network."
-msgstr "L’extension n’est pas activée sur tout le réseau."
-
-#: includes/class-rest.php:99
-msgid "The network’s settings apply to this site."
-msgstr "Les réglages du réseau s’appliquent à ce site."
-
-#: includes/class-fixes.php:86
-msgid "A \"Levels to display\" setting on the Page List block: how many levels of subpages it shows below its parent page. 0 shows them all, as WordPress does."
-msgstr "Un réglage « Niveaux à afficher » pour le bloc Liste des pages : le nombre de niveaux de sous-pages affichés sous sa page parente. 0 les affiche tous, comme le fait WordPress."
-
-#: includes/class-fixes.php:85
-msgid "Levels in the Page List block"
-msgstr "Niveaux dans le bloc Liste des pages"
-
-#: includes/class-fixes.php:81
-msgid "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM."
-msgstr "Pour les rebonds FluentCRM via Amazon SES dans l’AWS European Sovereign Cloud : FluentCRM ne confirme pas l’abonnement Amazon SNS de son adresse de rebond lorsqu’il provient d’un hôte amazonaws.eu, si bien qu’aucun rebond ni aucune plainte n’arrive. Ce correctif le confirme, après avoir vérifié la clé de rebond de FluentCRM et la signature d’Amazon. Uniquement avec FluentCRM."
-
-#: includes/class-fixes.php:80
-msgid "Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM"
-msgstr "Confirmer les abonnements Amazon SNS de l’AWS European Sovereign Cloud pour FluentCRM"
-
-#: includes/class-fixes.php:76
-msgid "YouTube videos in Embed blocks play from youtube-nocookie.com (YouTube's privacy-enhanced mode), whatever the link: youtube.com, youtu.be, Shorts, live or youtube-nocookie.com. The video's title and start time are kept."
-msgstr "Les vidéos YouTube des blocs Contenu embarqué sont lues depuis youtube-nocookie.com (mode Confidentialité avancée de YouTube), quel que soit le lien : youtube.com, youtu.be, Shorts, direct ou youtube-nocookie.com. Le titre de la vidéo et son point de départ sont conservés."
-
-#: includes/class-fixes.php:75
-msgid "YouTube privacy-enhanced mode"
-msgstr "YouTube en mode Confidentialité avancée"
-
-#: includes/class-fixes.php:71
-msgid "The Table of Contents block of the Gutenberg plugin, for sites without that plugin. It steps aside when the Gutenberg plugin or WordPress itself provides the block."
-msgstr "Le bloc Table des matières de l’extension Gutenberg, pour les sites qui n’ont pas cette extension. Il s’efface lorsque l’extension Gutenberg ou WordPress lui-même fournit le bloc."
-
-#: includes/class-fixes.php:70
-msgid "Table of Contents block"
-msgstr "Bloc Table des matières"
-
-#: includes/class-admin.php:142
-msgid "This screen needs JavaScript."
-msgstr "Cet écran nécessite JavaScript."
-
-#: includes/class-admin.php:132 build/blocks/table-of-contents/index.js:1
-msgid "Settings"
-msgstr "Réglages"
-
-#. Author URI of the plugin
-#: ship-fixes.php:10
-msgid "https://patriciabt.com"
-msgstr "https://patriciabt.com"
-
-#. Author of the plugin
-#: ship-fixes.php:9
-msgid "Patricia BT"
-msgstr "Patricia BT"
-
-#. Description of the plugin
-#: ship-fixes.php:5
-msgid "Small fixes and stopgaps for my sites, each one switched on or off: the Table of Contents block without the Gutenberg plugin, YouTube videos in privacy-enhanced mode, FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud, and a levels setting on the Page List block."
-msgstr "Petits correctifs et solutions provisoires pour mes sites, chacun activé ou désactivé : le bloc Table des matières sans l’extension Gutenberg, les vidéos YouTube en mode Confidentialité avancée, les rebonds FluentCRM via Amazon SES dans l’AWS European Sovereign Cloud et un réglage de niveaux pour le bloc Liste des pages."
-
-#. Plugin URI of the plugin
-#: ship-fixes.php:4
-msgid "https://www.webpresencecare.com/plugins"
-msgstr "https://www.webpresencecare.com/plugins"
-
-#. Plugin Name of the plugin
-#: ship-fixes.php:3
-msgid "Ship Fixes"
-msgstr "Ship Fixes"
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "summary"
+msgstr "résumé"
