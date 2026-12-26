@@ -1,0 +1,260 @@
+# Copyright (C) 2026 Patricia BT
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-26T06:14:12+01:00\n"
+"Project-Id-Version: Ship Fixes 0.5.5\n"
+"Report-Msgid-Bugs-To: https://github.com/webpresencecare/ship-fixes/issues\n"
+"X-Domain: ship-fixes\n"
+"X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
+
+#. Plugin Name of the plugin
+#: ship-fixes.php:3
+msgid "Ship Fixes"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: ship-fixes.php:4
+msgid "https://www.webpresencecare.com/plugins"
+msgstr ""
+
+#. Description of the plugin
+#: ship-fixes.php:5
+msgid "Small fixes and stopgaps for my sites, each one switched on or off: the Table of Contents block without the Gutenberg plugin, YouTube videos in privacy-enhanced mode, FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud, and a levels setting on the Page List block."
+msgstr ""
+
+#. Author of the plugin
+#: ship-fixes.php:9
+msgid "Patricia BT"
+msgstr ""
+
+#. Author URI of the plugin
+#: ship-fixes.php:10
+msgid "https://patriciabt.com"
+msgstr ""
+
+#: includes/class-admin.php:132
+#: build/blocks/table-of-contents/index.js:1
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:142
+msgid "This screen needs JavaScript."
+msgstr ""
+
+#: includes/class-fixes.php:70
+msgid "Table of Contents block"
+msgstr ""
+
+#: includes/class-fixes.php:71
+msgid "The Table of Contents block of the Gutenberg plugin, for sites without that plugin. It steps aside when the Gutenberg plugin or WordPress itself provides the block."
+msgstr ""
+
+#: includes/class-fixes.php:75
+msgid "YouTube privacy-enhanced mode"
+msgstr ""
+
+#: includes/class-fixes.php:76
+msgid "YouTube videos in Embed blocks play from youtube-nocookie.com (YouTube's privacy-enhanced mode), whatever the link: youtube.com, youtu.be, Shorts, live or youtube-nocookie.com. The video's title and start time are kept."
+msgstr ""
+
+#: includes/class-fixes.php:80
+msgid "Confirm Amazon SNS subscriptions from the AWS European Sovereign Cloud for FluentCRM"
+msgstr ""
+
+#: includes/class-fixes.php:81
+msgid "For FluentCRM bounces through Amazon SES in the AWS European Sovereign Cloud: FluentCRM does not confirm the Amazon SNS subscription of its bounce address when it comes from an amazonaws.eu host, so no bounce or complaint arrives. This confirms it, after checking FluentCRM's bounce key and Amazon's signature. Only with FluentCRM."
+msgstr ""
+
+#: includes/class-fixes.php:85
+msgid "Levels in the Page List block"
+msgstr ""
+
+#: includes/class-fixes.php:86
+msgid "A \"Levels to display\" setting on the Page List block: how many levels of subpages it shows below its parent page. 0 shows them all, as WordPress does."
+msgstr ""
+
+#: includes/class-rest.php:99
+msgid "The network’s settings apply to this site."
+msgstr ""
+
+#: includes/class-rest.php:114
+msgid "The plugin is not active for the whole network."
+msgstr ""
+
+#: includes/class-table-of-contents.php:152
+#: build/blocks/table-of-contents/index.js:1
+msgid "Table of Contents"
+msgstr ""
+
+#: includes/class-youtube-no-cookie.php:215
+#: includes/class-youtube-no-cookie.php:245
+msgid "YouTube video player"
+msgstr ""
+
+#: build/admin/page-list-depth.js:1
+msgid "Levels"
+msgstr ""
+
+#: build/admin/page-list-depth.js:1
+msgid "Levels to display"
+msgstr ""
+
+#: build/admin/page-list-depth.js:1
+msgid "How many levels of subpages the list shows below its parent page, on the site. 0 shows them all."
+msgstr ""
+
+#. translators: %d: Number of fields that need attention
+#: build/admin/settings.js:235
+msgid "Site administrators can decide for their site"
+msgstr ""
+
+#: build/admin/settings.js:235
+msgid "On: each site’s Settings has this plugin’s screen, and what a site chooses there wins. Off: the network’s settings apply to every site."
+msgstr ""
+
+#: build/admin/settings.js:235
+msgid "Each fix is on or off for every site of the network."
+msgstr ""
+
+#: build/admin/settings.js:235
+msgid "Each fix is on or off for this site. Until this site saves its own choice, the network’s applies."
+msgstr ""
+
+#: build/admin/settings.js:235
+msgid "Each fix is on or off for this site."
+msgstr ""
+
+#: build/admin/settings.js:235
+msgid "Settings saved."
+msgstr ""
+
+#: build/admin/settings.js:235
+msgid "Save changes"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "All levels"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 1"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 2"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 3"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 4"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 5"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Heading 6"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Unordered"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Convert to unordered list"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Ordered"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Convert to ordered list"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Detach"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Detach Table of Contents"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "The Table of Contents block lists the headings in the post. Detaching will enable you to edit, reorder, or remove entries. However, new headings will no longer be added automatically."
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Headings from the post being viewed appear here"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Subheading"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Only include current page"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Only including headings from the current page (if the post is paginated)."
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Include headings from all pages (if the post is paginated)."
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Limit heading levels"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Include headings down to level"
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Only include headings up to and including this level."
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Including all heading levels in the table of contents."
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Start adding Heading blocks to create a table of contents automatically."
+msgstr ""
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Links are disabled in the editor."
+msgstr ""
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block title"
+msgid "Table of Contents"
+msgstr ""
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block description"
+msgid "Summarize your post with a list of headings. Add HTML anchors to Heading blocks to link them here."
+msgstr ""
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "document outline"
+msgstr ""
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "summary"
+msgstr ""

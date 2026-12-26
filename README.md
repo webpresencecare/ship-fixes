@@ -32,7 +32,7 @@ The Amazon SNS fix is a stopgap for FluentCRM, to be removed once a FluentCRM re
 
 ## Translations
 
-`languages/` holds the plugin's own translations, which WordPress loads from the `Domain Path` header (translations from translate.wordpress.org win). After changing a `.po` file, with WP-CLI in the plugin folder: `wp i18n make-mo languages`, `wp i18n make-php languages`, for the strings of the block editor scripts (`#: build/admin/<script>.js` in the `.po`) `wp i18n make-json` from a copy of the `.po` in another folder with `languages` as destination (it removes those strings from the file it reads), then `node bin/guard-build.mjs languages` (the direct access guard on the `.l10n.php` file).
+`languages/` holds the template of the plugin's texts (`ship-fixes.pot`, see Development) and the plugin's own translations, which WordPress loads from the `Domain Path` header (translations from translate.wordpress.org win). After changing a `.po` file, with WP-CLI in the plugin folder: `wp i18n make-mo languages`, `wp i18n make-php languages`, for the strings of the block editor scripts (`#: build/admin/<script>.js` in the `.po`) `wp i18n make-json` from a copy of the `.po` in another folder with `languages` as destination (it removes those strings from the file it reads), then `node bin/guard-build.mjs languages` (the direct access guard on the `.l10n.php` file).
 
 ## Data model
 
@@ -61,7 +61,7 @@ YouTube (YouTube privacy-enhanced mode fix): the server asks YouTube's oEmbed se
 
 ## Development
 
-The block and the admin screens are built with `@wordpress/scripts` (`src/` into `build/`, committed: the release zip ships it as built and tested). The blocks build also writes `build/blocks/blocks-manifest.php` (`--blocks-manifest`), so WordPress reads one PHP file instead of a `block.json` per block. Block icons come from `@wordpress/icons`. Front-end behavior, when a fix needs some, uses the Interactivity API, never plain DOM scripts or jQuery. DataForm (`@wordpress/dataviews/wp`) is bundled: WordPress does not provide it. After every build, `bin/guard-build.mjs` adds the direct access guard to the generated PHP files (`*.asset.php`, `blocks-manifest.php`); `bin/build-zip.sh` refuses a build without it.
+The block and the admin screens are built with `@wordpress/scripts` (`src/` into `build/`, committed: the release zip ships it as built and tested). The blocks build also writes `build/blocks/blocks-manifest.php` (`--blocks-manifest`), so WordPress reads one PHP file instead of a `block.json` per block. Block icons come from `@wordpress/icons`. Front-end behavior, when a fix needs some, uses the Interactivity API, never plain DOM scripts or jQuery. DataForm (`@wordpress/dataviews/wp`) is bundled: WordPress does not provide it. After every build, `bin/guard-build.mjs` adds the direct access guard to the generated PHP files (`*.asset.php`, `blocks-manifest.php`); `bin/build-zip.sh` refuses a build without it. After every build, `bin/third-party-notices.js` writes `build/third-party-notices.txt`: the npm packages whose code webpack put into the built files (`webpack.config.js` adds that list to wp-scripts' own configuration), each with its version, license and license text.
 
 ```
 npm install
@@ -82,7 +82,17 @@ vendor/bin/phpunit                              # multisite
 vendor/bin/phpunit -c phpunit-single.xml.dist   # single site
 ```
 
-PHPUnit runs on its own test database, never on a site's data. The Playwright tests (`tests/e2e/`) run against a WordPress multisite with WP-CLI and the plugin active (for the whole network, or on the main site only), WordPress in the folder the `E2E_WP_PATH` environment variable names (or where WP-CLI finds it from the current folder), with your own `playwright.config` (`baseURL` the main site, logged in as a super admin); they put back every setting and delete what they made. The YouTube test asks YouTube's oEmbed service from the server, so the site must be online.
+PHPUnit runs on its own test database, never on a site's data.
+
+**Browser tests.** The Playwright tests in `tests/e2e/` are not run on GitHub, and nothing in this repository installs or configures Playwright. To run them you need `@playwright/test` and `@axe-core/playwright` installed yourself; a Playwright configuration of your own (`testDir` this folder, `baseURL` the main site's address, and the stored login of a network administrator); and WP-CLI (`wp`) on the same machine, working on that network. The tests read one environment variable, `E2E_WP_PATH` (the WordPress folder; without it WP-CLI finds WordPress from the folder the tests run in). They expect a WordPress multisite used for tests, never a live one, in English, with Ship Fixes active for the whole network or on the main site only (the tests of the network screen are skipped then), nothing else that registers the Table of Contents block (the Gutenberg plugin not active), and a server that can reach YouTube's oEmbed service: the YouTube test asks it for the videos' titles, while the browsers load nothing from YouTube. They work on the main site: they create and delete their own posts, and put back the plugin's settings of the site and of the network.
+
+**Translations.** `languages/ship-fixes.pot` is the template translators start from, made with WP-CLI from the PHP files and the built scripts. Refresh it after `npm run build` when texts have changed, from the plugin's folder:
+
+```
+wp i18n make-pot . languages/ship-fixes.pot --exclude=node_modules,vendor,tests,src,bin,stubs,dist --headers='{"Report-Msgid-Bugs-To":"https://github.com/webpresencecare/ship-fixes/issues"}'
+```
+
+The French files of `languages/` are described under Translations, above.
 
 **On GitHub** (`.github/workflows/ci.yml`, every push to `main` and every pull request): php -l on PHP 8.4 and 8.5, PHPCS, PHPStan (PHP 8.4), JavaScript and style lint with a fresh build equal to the committed `build/`, PHPUnit multisite and single site on PHP 8.4 and 8.5, each against the newest WordPress release and the nightly (`bin/install-wp-tests.sh`). Playwright stays local (it needs a running network). Wait for the green tick on the commit before tagging a release: a tag `vX.Y.Z` builds `<slug>.zip` (`bin/build-zip.sh`) and publishes the release.
 
@@ -96,4 +106,4 @@ Reviews, tests and issues are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-GPL-2.0-or-later.
+GPL-2.0-or-later. The built scripts contain code of npm packages under their own licenses (most of them MIT): `build/third-party-notices.txt`, also in the release zip, names each one with its version and its license text.

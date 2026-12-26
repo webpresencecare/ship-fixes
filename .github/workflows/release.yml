@@ -1,6 +1,5 @@
-# Publishes a GitHub release when a version tag is pushed (git tag v0.1.0, then push the tag; GitHub Desktop: History,
-# right-click the commit, Create Tag, then Push). The release carries <slug>.zip with a <slug>/ root folder; GitHub
-# publishes its sha256 digest.
+# Publishes a GitHub release when a version tag (vX.Y.Z, the plugin's Version header) is pushed. The release carries
+# <slug>.zip with a <slug>/ root folder; GitHub publishes its sha256 digest.
 name: Release
 
 on:

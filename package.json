@@ -1,12 +1,12 @@
 {
   "name": "ship-fixes",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "private": true,
   "description": "Ship Fixes: the blocks and the settings screen.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build": "npm run build:blocks && npm run build:admin",
-    "postbuild": "node bin/guard-build.mjs",
+    "postbuild": "node bin/guard-build.mjs && node bin/third-party-notices.js",
     "build:blocks": "wp-scripts build --webpack-src-dir=src/blocks --blocks-manifest --output-path=build/blocks",
     "build:admin": "wp-scripts build settings=./settings/index.js youtube-no-cookie=./youtube-no-cookie/index.js page-list-depth=./page-list-depth/index.js --webpack-src-dir=src/admin --output-path=build/admin",
     "start": "wp-scripts start --webpack-src-dir=src/blocks --blocks-manifest --output-path=build/blocks",
