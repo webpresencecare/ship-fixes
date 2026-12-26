@@ -4,7 +4,7 @@ Tags: block, table of contents, youtube, privacy, page list
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.5.5
+Stable tag: 0.5.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ Updates are installed by hand (Plugins, Add Plugin, Upload Plugin).
 Deleting the plugin removes its settings from every site. It keeps nothing else (a signing certificate kept by the Amazon SNS fix expires within a day).
 
 == Changelog ==
+
+= 0.5.6 =
+* French translation (fr_FR) completed: every text of the plugin, in the release zip. No change in behavior.
 
 = 0.5.5 =
 * The release zip now holds a translations template (languages/ship-fixes.pot) and build/third-party-notices.txt: the npm packages inside the built scripts, each with its version and license.
