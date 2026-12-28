@@ -4,7 +4,7 @@ Tags: block, table of contents, youtube, privacy, page list
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.5.7
+Stable tag: 0.5.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ Updates are installed by hand (Plugins, Add Plugin, Upload Plugin).
 Deleting the plugin removes its settings from every site. It keeps nothing else (a signing certificate kept by the Amazon SNS fix expires within a day).
 
 == Changelog ==
+
+= 0.5.8 =
+* Ready for PHP 8.6: an internal constant has a new name, because PHP 8.6 reports the old one as deprecated. No change in behavior.
 
 = 0.5.7 =
 * Translations: every hint for translators describes its own text. No change in behavior.
