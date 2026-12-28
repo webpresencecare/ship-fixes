@@ -56,8 +56,8 @@ class PluginTest extends Ship_Fixes_TestCase {
 	}
 
 	public function test_registers_the_routes_and_every_fix_has_its_class_and_texts(): void {
-		$this->assertArrayHasKey( '/' . Rest::NAMESPACE . '/settings', rest_get_server()->get_routes() );
-		$this->assertArrayHasKey( '/' . Rest::NAMESPACE . '/network-settings', rest_get_server()->get_routes() );
+		$this->assertArrayHasKey( '/' . Rest::REST_NAMESPACE . '/settings', rest_get_server()->get_routes() );
+		$this->assertArrayHasKey( '/' . Rest::REST_NAMESPACE . '/network-settings', rest_get_server()->get_routes() );
 		foreach ( Fixes::FIXES as $id => $fix ) {
 			$this->assertMatchesRegularExpression( '/^[a-z][a-z0-9_]*$/', $id );
 			$this->assertTrue( method_exists( $fix['class'], 'init' ) );

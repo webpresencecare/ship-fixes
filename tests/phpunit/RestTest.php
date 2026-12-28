@@ -32,7 +32,7 @@ class RestTest extends Ship_Fixes_TestCase {
 	 * @return WP_REST_Response
 	 */
 	private function call( string $route, string $method = 'GET', array $body = array() ): WP_REST_Response {
-		$request = new WP_REST_Request( $method, '/' . Rest::NAMESPACE . '/' . $route );
+		$request = new WP_REST_Request( $method, '/' . Rest::REST_NAMESPACE . '/' . $route );
 		if ( $body ) {
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( (string) wp_json_encode( $body ) );

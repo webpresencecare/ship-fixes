@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Rest {
 
 	/** Namespace. */
-	public const NAMESPACE = 'ship-fixes/v1';
+	public const REST_NAMESPACE = 'ship-fixes/v1';
 
 	/**
 	 * Hooks.
@@ -51,7 +51,7 @@ final class Rest {
 		$flag  = array( 'type' => 'boolean' );
 		$fixes = array_fill_keys( array_keys( Fixes::FIXES ), $flag );
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/settings',
 			array(
 				array(
@@ -68,7 +68,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/network-settings',
 			array(
 				array(
